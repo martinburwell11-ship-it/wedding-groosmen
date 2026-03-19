@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141414">
+<title>Danielle & Marty — Guys' Weekend Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #141414;
+    --dark2: #1e1e1e;
+    --dark3: #272727;
+    --card: #1c1c1c;
+    --border: rgba(201,169,110,0.2);
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --text: #e8e0d4;
+    --text-muted: #7a7269;
+    --text-mid: #b0a898;
+    --red: #8b3a2a;
+    --white: #f5f0e8;
+    color-scheme: dark;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#141414; }
+  body { background:#141414; font-family:'DM Sans',sans-serif; color:var(--text); min-height:100vh; }
+  .top-bar { height:4px; background:linear-gradient(90deg,#8b3a2a,var(--gold),#c9a96e,var(--gold),#8b3a2a); }
+
+  /* HERO */
+  .hero { text-align:center; padding:60px 20px 44px; position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.08) 0%,transparent 65%); }
+  .hero-eyebrow { font-size:10px; letter-spacing:6px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; opacity:.8; }
+  .hero-names { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,10vw,110px); letter-spacing:4px; line-height:1; color:var(--white); text-transform:uppercase; }
+  .hero-names span { color:var(--gold); }
+  .hero-amp { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(48px,9vw,95px); color:var(--gold); line-height:.85; display:block; margin:4px 0; }
+  .hero-tag { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-top:20px; }
+  .hero-tag span { color:var(--gold); }
+  .divider { display:flex; align-items:center; justify-content:center; gap:14px; margin:28px auto; max-width:340px; }
+  .divider-line { flex:1; height:1px; background:linear-gradient(to right,transparent,var(--gold),transparent); }
+  .divider-gem { width:7px; height:7px; background:var(--gold); transform:rotate(45deg); }
+
+  /* DAY NAV */
+  .day-nav { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:0 20px 50px; }
+  .day-pill { font-size:10px; letter-spacing:3px; text-transform:uppercase; padding:8px 18px; border-radius:3px; border:1px solid var(--border); color:var(--text-muted); background:var(--card); cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .2s; text-decoration:none; display:inline-block; }
+  .day-pill.active, .day-pill:hover { background:var(--gold); border-color:var(--gold); color:var(--dark); font-weight:500; }
+
+  /* GROOMSMEN ROLES */
+  .roles-section { max-width:980px; margin:0 auto 80px; padding:0 20px; }
+  .roles-header { text-align:center; margin-bottom:42px; }
+  .roles-eyebrow { font-size:9px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+  .roles-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,6vw,62px); letter-spacing:3px; color:var(--white); text-transform:uppercase; line-height:1; }
+  .roles-title em { color:var(--gold); font-style:normal; }
+  .roles-subtitle { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--text-muted); margin-top:10px; }
+
+  .roles-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:12px; }
+  .role-card { background:var(--card); border:1px solid var(--border); overflow:hidden; transition:border-color .2s, transform .2s; animation:fadeUp .5s ease both; }
+  .role-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+  .role-card-top { background:var(--dark3); padding:16px 18px 12px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; gap:12px; }
+  .role-num { font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold); opacity:.3; line-height:1; flex-shrink:0; width:28px; text-align:center; }
+  .role-name { font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:1.5px; color:var(--white); text-transform:uppercase; line-height:1.1; }
+  .role-title-badge { display:inline-block; margin-top:5px; background:rgba(201,169,110,0.12); border:1px solid rgba(201,169,110,0.28); color:var(--gold); font-size:9px; letter-spacing:2px; text-transform:uppercase; padding:2px 8px; }
+  .role-card-body { padding:14px 18px 16px; }
+  .role-desc { font-size:12.5px; color:var(--text-muted); line-height:1.72; }
+  .role-desc strong { color:var(--text-mid); }
+  .role-fun-fact { margin-top:9px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:12px; color:var(--gold); opacity:.6; line-height:1.5; border-top:1px solid var(--border); padding-top:8px; }
+  .role-card.duo { grid-column:span 2; }
+  @media(max-width:640px){ .role-card.duo{ grid-column:span 1; } .duo-split{ flex-direction:column!important; } }
+
+  /* DAY SECTIONS */
+  .day-section { max-width:820px; margin:0 auto 70px; padding:0 20px; }
+  .day-header { text-align:center; margin-bottom:44px; }
+  .day-badge { display:inline-flex; align-items:center; gap:10px; background:var(--dark3); border:1px solid var(--border); border-radius:3px; padding:8px 24px; margin-bottom:20px; }
+  .day-badge-emoji { font-size:16px; }
+  .day-badge-text { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); }
+  .day-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(38px,6vw,64px); letter-spacing:3px; color:var(--white); text-transform:uppercase; line-height:1; }
+  .day-title em { color:var(--gold); font-style:normal; }
+  .day-subtitle { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:var(--text-muted); margin-top:10px; }
+
+  /* TIMELINE */
+  .tl { position:relative; }
+  .tl::before { content:''; position:absolute; left:calc(50% - .5px); top:0; bottom:0; width:1px; background:linear-gradient(to bottom,transparent,var(--border) 5%,var(--border) 95%,transparent); }
+  .tl-block { display:grid; grid-template-columns:1fr 56px 1fr; margin-bottom:34px; animation:fadeUp .5s ease both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+  /* scroll observer handles staggering */
+  .tl-center { display:flex; flex-direction:column; align-items:center; position:relative; z-index:2; }
+  .tl-dot { width:42px; height:42px; display:flex; align-items:center; justify-content:center; font-size:18px; background:var(--dark3); border:1px solid var(--border); border-radius:3px; flex-shrink:0; box-shadow:0 0 20px rgba(201,169,110,0.08); }
+  .tl-dot.key { background:var(--gold); border-color:var(--gold); }
+  .tl-content { padding:0 18px; }
+  .tl-content.left { text-align:right; }
+  .tl-content.right { text-align:left; }
+  .tl-time { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+  .tl-title { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; color:var(--white); line-height:1.15; margin-bottom:5px; text-transform:uppercase; }
+  .tl-loc { display:inline-block; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); background:var(--dark3); border:1px solid var(--border); padding:2px 8px; margin-bottom:7px; }
+  .tl-desc { font-size:12.5px; color:var(--text-muted); line-height:1.75; }
+  .tl-joke { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:var(--gold); opacity:.7; margin-top:7px; display:block; }
+  .note-box { background:var(--dark3); border-left:2px solid var(--gold); padding:9px 13px; font-size:12px; line-height:1.75; margin-top:9px; color:var(--text-mid); }
+  .warn-box { background:rgba(139,58,42,0.15); border-left:2px solid #c0604a; padding:9px 13px; font-size:12px; line-height:1.75; margin-top:9px; color:var(--text-mid); }
+  .info-box { background:var(--dark3); border:1px solid var(--border); padding:10px 14px; font-size:12px; line-height:1.85; margin-top:9px; color:var(--text-mid); }
+
+  /* FRIDAY CARDS */
+  .friday-card { background:var(--card); border:1px solid var(--border); margin-bottom:16px; overflow:hidden; }
+  .friday-card-header { padding:18px 24px 14px; background:var(--dark3); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:14px; }
+  .friday-card-icon { font-size:28px; }
+  .friday-card-title { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; color:var(--white); text-transform:uppercase; }
+  .friday-card-sub { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-top:2px; }
+  .friday-card-body { padding:18px 24px 20px; }
+  .friday-item { display:flex; gap:12px; margin-bottom:14px; align-items:flex-start; }
+  .friday-time-badge { background:var(--gold); color:var(--dark); border-radius:2px; padding:3px 10px; font-size:10px; font-weight:500; letter-spacing:1px; white-space:nowrap; flex-shrink:0; margin-top:3px; text-transform:uppercase; }
+  .friday-item-text { font-size:13px; color:var(--text-muted); line-height:1.65; }
+  .tbc-tag { background:rgba(139,58,42,0.3); border:1px solid rgba(139,58,42,0.5); color:#e88a76; border-radius:2px; padding:1px 7px; font-size:10px; letter-spacing:1px; text-transform:uppercase; margin-left:6px; }
+
+  /* CEREMONY ORDER */
+  .ceremony-order { margin-top:10px; }
+  .co-row { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid rgba(201,169,110,0.1); font-size:12.5px; color:var(--text-mid); }
+  .co-row:last-child { border-bottom:none; }
+  .co-num { width:22px; height:22px; background:var(--dark3); border:1px solid var(--border); color:var(--gold); font-size:9px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+  /* SPEECH ORDER */
+  .speech-order { margin-top:10px; }
+  .so-row { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid rgba(201,169,110,0.1); font-size:12px; color:var(--text-mid); }
+  .so-row:last-child { border-bottom:none; }
+  .so-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+  .so-text { line-height:1.6; }
+  .so-text strong { color:var(--text); }
+
+  /* PHASE HEADERS */
+  .phase-header { text-align:center; margin:50px 0 34px; position:relative; }
+  .phase-header-inner { display:inline-block; background:var(--dark); padding:0 24px; position:relative; z-index:1; }
+  .phase-icon { font-size:22px; display:block; margin-bottom:6px; }
+  .phase-title { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+  .phase-subtitle { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-top:4px; }
+  .phase-header::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:linear-gradient(to right,transparent,var(--border) 20%,var(--border) 80%,transparent); }
+
+  /* SUNDAY */
+  .sunday-card { text-align:center; background:var(--card); border:1px solid var(--border); padding:40px 24px; }
+  .sunday-big { font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,5vw,52px); letter-spacing:3px; color:var(--gold); margin:14px 0 8px; text-transform:uppercase; }
+  .sunday-sub { font-size:13px; color:var(--text-muted); line-height:1.8; }
+
+  footer { text-align:center; padding:50px 20px; border-top:1px solid var(--border); background:var(--dark2); }
+  .footer-title { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:12px; }
+  .footer-text { font-size:13px; color:var(--text-muted); line-height:1.8; max-width:480px; margin:0 auto; }
+  .footer-hearts { font-size:20px; letter-spacing:8px; margin-top:18px; color:var(--gold); opacity:.5; }
+
+
+
+  @media(max-width:600px){
+    .tl::before { left: 17px; }
+
+    .tl-block {
+      display: block;
+      position: relative;
+      padding-left: 54px;
+      margin-bottom: 28px;
+    }
+    .tl-center {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .tl-dot { width: 34px; height: 34px; font-size: 14px; }
+
+    .tl-content.left,
+    .tl-content.right {
+      text-align: left;
+      padding: 0;
+      width: 100%;
+    }
+    .left .ceremony-order { text-align: left; }
+    .left .co-row { flex-direction: row; }
+    .left .speech-order { text-align: left; }
+    .left .music-chips { justify-content: flex-start; }
+
+    .roles-grid { grid-template-columns: 1fr; }
+    .role-card.duo { grid-column: span 1; }
+    .duo-split { flex-direction: column !important; gap: 14px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">April 2 – 5, 2025 · Toronto, Ontario</div>
+  <h1 class="hero-names"><span>Danielle</span><em class="hero-amp">&</em><span>Marty</span></h1>
+  <p class="hero-tag">The Groomsmen's <span>Official Weekend Briefing</span> · Read It. Know It. Don't Be Late.</p>
+  <div class="divider"><div class="divider-line"></div><div class="divider-gem"></div><div class="divider-line"></div></div>
+</section>
+
+<!-- DAY NAV -->
+<div class="day-nav">
+  <a href="#roles" class="day-pill">Your Role</a>
+  <a href="#thursday" class="day-pill">Thursday · Rehearsal</a>
+  <a href="#friday" class="day-pill">Friday · Guys' Day</a>
+  <a href="#saturday" class="day-pill active">Saturday · The Wedding 💍</a>
+  <a href="#sunday" class="day-pill">Sunday · Dim Sum</a>
+</div>
+
+<!-- ═══ GROOMSMEN ROLES ═══ -->
+<section class="roles-section" id="roles">
+  <div class="roles-header">
+    <div class="roles-eyebrow">✦ The Starting Lineup ✦</div>
+    <h2 class="roles-title">Official Groomsmen<br><em>Roles & Responsibilities</em></h2>
+    <p class="roles-subtitle">Know your assignment. Execute your assignment.</p>
+  </div>
+
+  <div class="roles-grid">
+
+    <div class="role-card" style="animation-delay:.05s">
+      <div class="role-card-top">
+        <div class="role-num">1</div>
+        <div>
+          <div class="role-name">Connor Heaps</div>
+          <span class="role-title-badge">Best Man</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc">Deliver a <strong>speech worthy of the title</strong>. Also responsible for signing important legal documents. Yes, this is binding.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.08s">
+      <div class="role-card-top">
+        <div class="role-num">2</div>
+        <div>
+          <div class="role-name">Jacob Hector</div>
+          <span class="role-title-badge">Also Best Man</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc">Yes, I couldn't choose. Also responsible for a <strong>great speech</strong> and signing the same important documents. Two Best Men, zero excuses.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.11s">
+      <div class="role-card-top">
+        <div class="role-num">3</div>
+        <div>
+          <div class="role-name">Nate Burwell</div>
+          <span class="role-title-badge">Younger Brother · Gen Z Rep</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Official Red Bull Provider.</strong> If anyone's energy is flagging at any point this weekend, that's on you. Come stocked.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.14s">
+      <div class="role-card-top">
+        <div class="role-num">4</div>
+        <div>
+          <div class="role-name">Trevor Burwell</div>
+          <span class="role-title-badge">Older Brother</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Burwell Family Liaison.</strong> You're the point of contact for the Burwell side — keep them informed, get them where they need to be for photos, and make sure no one goes rogue.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.17s">
+      <div class="role-card-top">
+        <div class="role-num">5</div>
+        <div>
+          <div class="role-name">Sami Desabah</div>
+          <span class="role-title-badge">Future Brother-in-Law</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Pal Family Liaison.</strong> Same job, different side. Coordinate the Pal family, get them ready for photos, and keep the lines of communication open.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.2s">
+      <div class="role-card-top">
+        <div class="role-num">6</div>
+        <div>
+          <div class="role-name">Brandon Pal</div>
+          <span class="role-title-badge">Taller Future Brother-in-Law</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Flower Girl Duties.</strong> Yes, really. Make sure the flower girls are ready, in position, and executing. This is arguably the most important logistical role of the ceremony.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.23s">
+      <div class="role-card-top">
+        <div class="role-num">7</div>
+        <div>
+          <div class="role-name">Nick Rotella</div>
+          <span class="role-title-badge">DEI Initiative (1 of 3)</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Weekend DJ.</strong> You set the tone everywhere — hotel room, limo, pregame, post-game. Always on aux, always pumping the vibes. Immaculate energy is the baseline, not the goal.</div>
+      </div>
+    </div>
+
+    <!-- James & Pat duo -->
+    <div class="role-card duo" style="animation-delay:.26s">
+      <div class="role-card-top">
+        <div class="role-num" style="font-size:22px;opacity:.5;">☘️</div>
+        <div>
+          <div class="role-name">James Stanley & Patrick Sullivan</div>
+          <span class="role-title-badge">Both Irish</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="duo-split" style="display:flex; gap:20px;">
+          <div style="flex:1">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:var(--white);margin-bottom:6px;">JAMES</div>
+            <div class="role-desc"><strong>Consumption King #1.</strong> Primary officer of liquid consumption. The standard has been set. Maintain it.</div>
+          </div>
+          <div style="flex:1">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:var(--white);margin-bottom:6px;">PATRICK</div>
+            <div class="role-desc"><strong>Bella Duty.</strong> Solely responsible for Bella's wellbeing, transport, and access this weekend. This is extremely important. Pat controls the dog. Pat controls the room.</div>
+          </div>
+        </div>
+        <div class="role-fun-fact">Fun Fact: James & Pat were almost cast on Heated Rivalry, but producers said they were a little too convincing.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.29s">
+      <div class="role-card-top">
+        <div class="role-num">10</div>
+        <div>
+          <div class="role-name">Kevin Langley</div>
+          <span class="role-title-badge">Bachelor Party Champion</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Consumption King #2.</strong> Supporting all liquid consumption efforts. James and Kevin are a two-man operation. Don't ask about the bachelor party.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.32s">
+      <div class="role-card-top">
+        <div class="role-num">11</div>
+        <div>
+          <div class="role-name">Hark Ahluwalia</div>
+          <span class="role-title-badge">DEI Initiative (2 of 3)</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Bridesmaids Liaison.</strong> Official line of communication between the groomsmen and the bridesmaids. This is a diplomatic role. Conduct yourself accordingly.</div>
+      </div>
+    </div>
+
+    <div class="role-card" style="animation-delay:.35s">
+      <div class="role-card-top">
+        <div class="role-num">12</div>
+        <div>
+          <div class="role-name">Andrew Allen</div>
+          <span class="role-title-badge">DEI Initiative (3 of 3)</span>
+        </div>
+      </div>
+      <div class="role-card-body">
+        <div class="role-desc"><strong>Behind-the-Scenes Photographer.</strong> The only one who actually took photos in Colombia. We know. We all know. Keep the streak alive.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ THURSDAY ═══ -->
+<section class="day-section" id="thursday">
+  <div class="day-header">
+    <div class="day-badge"><span class="day-badge-emoji">🌆</span><span class="day-badge-text">Thursday · April 2nd</span></div>
+    <h2 class="day-title">Rehearsal <em>Dinner</em></h2>
+    <p class="day-subtitle">Two days out. Time to get into it.</p>
+  </div>
+
+  <div class="tl">
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">5:00 pm onwards</div>
+        <div class="tl-title">Drinks at 53 McCaul</div>
+        <span class="tl-loc">53 McCaul Street</span>
+        <div class="tl-desc">Head to 53 McCaul early and get pumped for the rehearsal dinner. Pre-drinks are on D&M — come ready to celebrate.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">🥃</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🚙</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">6:00 pm</div>
+        <div class="tl-title">Limo Departs</div>
+        <span class="tl-loc">53 McCaul → 17 Treanor Cres.</span>
+        <div class="tl-desc">The limo leaves at 6:00pm. Not 6:02. Not 6:05. Six. Zero. Zero.</div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">7:00 pm</div>
+        <div class="tl-title">Arrive: Rehearsal Dinner</div>
+        <span class="tl-loc">17 Treanor Crescent</span>
+        <div class="tl-desc">Drinks, snacks, schmoozing. Work the room. Be presentable.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">🏡</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">📋</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">7:45 – 8:00 pm</div>
+        <div class="tl-title">Sit Down + Rehearsal</div>
+        <span class="tl-loc">17 Treanor Crescent</span>
+        <div class="tl-desc">Everyone finds a seat. Quick day-of runthrough, then we walk the processional. Danielle may also want to assess how well you can lift her on a chair — so warm up those legs. Moroccan yodel practice is also on the table.</div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">8:00 – 8:30 pm</div>
+        <div class="tl-title">Seder</div>
+        <span class="tl-loc">17 Treanor Crescent</span>
+        <div class="tl-desc">Nicole leads the Seder. You're participating — not observing, not standing by. Bring your best energy and your best attitude. This is a meaningful part of our culture.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot key">✡️</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🍽️</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">8:30 – 9:00 pm</div>
+        <div class="tl-title">Dinner — Family Style</div>
+        <span class="tl-loc">17 Treanor Crescent</span>
+        <div class="tl-desc">Eat well. Saturday is a marathon. Treat this like the carb load it is.</div>
+        <div class="info-box">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:1.5px;color:var(--gold);margin-bottom:8px;">THE MENU</div>
+          🫒 <strong>Snacks:</strong> Olives, nuts, cheese board, veggies, hummus & Matzah<br><br>
+          🥗 <strong>Sides:</strong> Whipped feta with carrots · French onion potato bake · Braised leeks in white wine & cream · Leafy salad · Heartier salad<br><br>
+          🐟 <strong>Mains:</strong> Spicy salmon · Cajun cod<br><br>
+          🍫 <strong>Dessert:</strong> Chocolate & fruit · Caramel yogurt dip with fruit
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">9:00 – 10:00 pm</div>
+        <div class="tl-title">Open Floor — Speeches</div>
+        <span class="tl-loc">17 Treanor Crescent</span>
+        <div class="tl-desc">Doug and Rob kick things off, then the floor is open. No script, no agenda — just people saying things they mean. Got something to say? Say it. The floor is yours.</div>
+        <div class="note-box">💬 Roasts are optional. They are also slightly encouraged. You know who you are.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">🎤</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🍷</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">10:00 – 11:25 pm</div>
+        <div class="tl-title">Drain the Wine Cellars</div>
+        <span class="tl-loc">17 Treanor Crescent</span>
+        <div class="tl-desc">What remains in the wine cellar after tonight is someone else's problem. Do your part. Drink smart, celebrate loudly, and remember you have photos in approximately 36 hours.</div>
+        <em class="tl-joke">"Leave no bottle unopened. Leave no glass unfilled. Leave no regrets."</em>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">11:30 pm</div>
+        <div class="tl-title">Limo Home</div>
+        <span class="tl-loc">17 Treanor → 53 McCaul</span>
+        <div class="tl-desc">Limo at 11:30. Go home. Get sleep. Drink water. Saturday's the one that matters.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">🌙</div></div>
+      <div class="tl-content right"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FRIDAY ═══ -->
+<section class="day-section" id="friday">
+  <div class="day-header">
+    <div class="day-badge"><span class="day-badge-emoji">🥒</span><span class="day-badge-text">Friday · April 3rd — Day Before The Wedding</span></div>
+    <h2 class="day-title">Guys' <em>Day</em></h2>
+    <p class="day-subtitle">Optional pickleball. Casual drinks. Then go home and get ready.</p>
+  </div>
+
+  <div class="friday-card">
+    <div class="friday-card-header">
+      <div class="friday-card-icon">🥒</div>
+      <div>
+        <div class="friday-card-title">Pickleball</div>
+        <div class="friday-card-sub">Do not injure yourself the day before your best friend's wedding</div>
+      </div>
+    </div>
+    <div class="friday-card-body">
+      <div class="friday-item">
+        <div class="friday-time-badge">1:00 – 3:00 pm</div>
+        <div class="friday-item-text">Pickleball for anyone who's in. Competitive but controlled. You need both ankles tomorrow for the Hora and we are not negotiating on that.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="friday-card">
+    <div class="friday-card-header">
+      <div class="friday-card-icon">🥃</div>
+      <div>
+        <div class="friday-card-title">Casual Drinks</div>
+        <div class="friday-card-sub">Wind down, not up</div>
+      </div>
+    </div>
+    <div class="friday-card-body">
+      <div class="friday-item">
+        <div class="friday-time-badge">3:00 – 5:00 pm</div>
+        <div class="friday-item-text">Casual drinks for anyone still around. Keep it light. After 5, go home, get some food, and get ready for tomorrow. Big day starts early.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SATURDAY ═══ -->
+<section class="day-section" id="saturday">
+  <div class="day-header">
+    <div class="day-badge"><span class="day-badge-emoji">💍</span><span class="day-badge-text">Saturday · April 4th — Game Day</span></div>
+    <h2 class="day-title">The <em>Wedding</em></h2>
+    <p class="day-subtitle">Let's get Marty married. Lock in.</p>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-header-inner">
+      <span class="phase-icon">🏨</span>
+      <div class="phase-title">Getting Ready</div>
+      <div class="phase-subtitle">Four Seasons Hotel · 60 Yorkville Ave</div>
+    </div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">9:45 am — Do Not Be Late</div>
+        <div class="tl-title">Groomsmen Arrive: Four Seasons</div>
+        <span class="tl-loc">Four Seasons · 60 Yorkville Ave</span>
+        <div class="tl-desc">Everyone inside the Four Seasons by 9:45am. Photographer arrives at 10:00am sharp and the schedule does not pause for stragglers.</div>
+        <div class="warn-box">⚠️ 9:45 AM. Sharp. No "I'm around the corner." No "5 minutes away." Be there.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot key">⚠️</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">📸</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">10:00 am</div>
+        <div class="tl-title">Photographer Arrives</div>
+        <span class="tl-loc">Four Seasons · Groom's Side</span>
+        <div class="tl-desc">Getting-ready shots begin. Suits on, look sharp. The camera is rolling. Be your best self, or at least a convincing version of it.</div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">11:00 am</div>
+        <div class="tl-title">Limo Picks Up the Guys</div>
+        <span class="tl-loc">Four Seasons → Casa Loma</span>
+        <div class="tl-desc">Marty and groomsmen first. Limo doubles back for the girls after. Be ready when it arrives.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">🚗</div></div>
+      <div class="tl-content right"></div>
+    </div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-header-inner">
+      <span class="phase-icon">🏰</span>
+      <div class="phase-title">Casa Loma</div>
+      <div class="phase-subtitle">Yes, it's a real castle. Yes, you'll look great in it.</div>
+    </div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot key">💕</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">11:30 – 11:45 am</div>
+        <div class="tl-title">First Look</div>
+        <span class="tl-loc">Casa Loma</span>
+        <div class="tl-desc">Danielle & Marty see each other for the first time today. Be cool. Or cry. This is a moment — let it be one.</div>
+        <em class="tl-joke">"Marty is allowed to cry. You are allowed to cry. We're all crying."</em>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">12:00 – 12:55 pm</div>
+        <div class="tl-title">Wedding Party Photos</div>
+        <span class="tl-loc">Casa Loma</span>
+        <div class="tl-desc">Groomsmen up. Group shots, individual shots, castle shots. Stand tall, chin slightly forward, don't blink. Marty keeps shooting with groomsmen while Danielle is tucked in the bridal suite.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">📷</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🔔</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">12:55 pm</div>
+        <div class="tl-title">Line Up Outside Conservatory</div>
+        <span class="tl-loc">Casa Loma · Conservatory Entrance</span>
+        <div class="tl-desc">Everyone in position by 12:55. Tiffany is running this. You just need to be there, in order, looking sharp.</div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">1:00 pm</div>
+        <div class="tl-title">The Ceremony 💍</div>
+        <span class="tl-loc">Casa Loma · Conservatory</span>
+        <div class="tl-desc">Unplugged ceremony — Tiffany announces it before the processional starts. Here's the order:</div>
+        <div class="ceremony-order" style="text-align:left;">
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">1</div><div>Kevin & Andrew — walk up, stand furthest from aisle</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">2</div><div>James & Patrick — walk up, file in</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">3</div><div>Hark & Nick — walk up, file in</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">4</div><div>Nate & Trevor — walk up, file in</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">5</div><div>Sami — walks in solo</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">6</div><div>Jacob — walks in solo</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">7</div><div>Connor — walks in solo, stands closest to aisle</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">8</div><div>Marty enters with his parents</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">9</div><div>Brandon — walks in with flower girls</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">10</div><div>Bridesmaids in pairs</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">11</div><div>Maid of Honour</div></div>
+          <div class="co-row" style="flex-direction:row;"><div class="co-num">12</div><div>✨ Danielle with her parents ✨</div></div>
+          <div class="co-row" style="flex-direction:row;color:var(--gold);font-weight:500"><div class="co-num" style="background:var(--gold);color:var(--dark)">→</div><div>Once Danielle arrives — <strong>groomsmen take their seats on the RIGHT side</strong>, beside Danielle's parents.</div></div>
+        </div>
+        <div class="note-box" style="margin-top:10px;">✍️ <strong>Connor & Jacob</strong> — during the signing portion of the ceremony, you'll be called up to sign the marriage documents with Danielle and Marty. Be ready.</div>
+        <em class="tl-joke">"Walk like you own the place. You don't, it's a castle. Walk like it anyway."</em>
+      </div>
+      <div class="tl-center"><div class="tl-dot key">💍</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🎊</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">~1:30 pm</div>
+        <div class="tl-title">Ceremony Ends — Recessional</div>
+        <span class="tl-loc">Casa Loma · Conservatory</span>
+        <div class="tl-desc">D&M lead out first, then the wedding party follows in reverse order — each groomsman paired with a bridesmaid. Connor & Jacob exit first, then Nate & Trevor, Brandon & Sami, Hark & Nick, James & Patrick, Kevin & Andrew last.</div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">👨‍👩‍👧</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">1:45 – 2:45 pm</div>
+        <div class="tl-title">Family Photos</div>
+        <span class="tl-loc">Casa Loma · Under the Chuppah</span>
+        <div class="tl-desc">Immediate family portraits under the chuppah. Trevor + Sami — get your respective families corralled and camera-ready. Wedding party: if you're staying, the limo heads back at 2:45pm. If you're heading out on your own, be at 53 McCaul by 3pm.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-header-inner">
+      <span class="phase-icon">🐾</span>
+      <div class="phase-title">Mandatory Dog Content</div>
+      <div class="phase-subtitle">53 McCaul Street · Non-Negotiable</div>
+    </div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">3:00 – 3:45 pm</div>
+        <div class="tl-title">Photos with Bella 🐶</div>
+        <span class="tl-loc">53 McCaul Street</span>
+        <div class="tl-desc">Everyone to 53 McCaul for the dog photos. Food and snacks on site. Bella will outperform all of you in every photo. Acceptable.</div>
+        <em class="tl-joke">"This is on the official schedule. It is not being removed."</em>
+      </div>
+      <div class="tl-center"><div class="tl-dot">🐶</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🏙️</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">3:45 pm</div>
+        <div class="tl-title">Final Limo to Canoe</div>
+        <span class="tl-loc">53 McCaul → Canoe</span>
+        <div class="tl-desc">Last limo ride of the weekend. Make it count.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-header">
+    <div class="phase-header-inner">
+      <span class="phase-icon">🥂</span>
+      <div class="phase-title">The Reception</div>
+      <div class="phase-subtitle">Canoe Restaurant · 66 Wellington St W · 54th Floor</div>
+    </div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">4:00 – 4:30 pm</div>
+        <div class="tl-title">Pre-show at Canoe</div>
+        <span class="tl-loc">Canoe · Before Guests Arrive</span>
+        <div class="tl-desc">Photos before the crowd arrives. Bar shots, elevator shots, 54th floor views. Also: Noah briefs groomsmen on Hora etiquette. Low ceiling on the riser — controlled energy only.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">📸</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🚪</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">4:30 pm → Hide</div>
+        <div class="tl-title">Private Dining Room</div>
+        <span class="tl-loc">Canoe · Farthest Dining Room</span>
+        <div class="tl-desc">Guests arrive, curtain closed. You're all in the back. Stay there until cued. Do not blow the surprise.</div>
+        <div class="note-box">Note: D&M may take some extended family shots in the private dining room area.</div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">4:50 – 5:00 pm</div>
+        <div class="tl-title">Grand Reveal → Hora → First Dance</div>
+        <span class="tl-loc">Canoe · Main Dining Room</span>
+        <div class="tl-desc">DJ opens the curtain and calls everyone in. Groomsmen walk in, then D&M make their entrance. Hora starts IMMEDIATELY — stay loose, stay ready. First dance right after on the riser.</div>
+        <div class="note-box">⚠️ Low ceiling on the riser. Controlled lifts for the Hora only. Noah will brief you. Do NOT drop Marty.</div>
+        <em class="tl-joke">"This is your Super Bowl moment. Walk out like you know it."</em>
+      </div>
+      <div class="tl-center"><div class="tl-dot key">🎉</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot">🍽️</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">6:00 pm</div>
+        <div class="tl-title">Dinner & The Speeches</div>
+        <span class="tl-loc">Canoe · Main Dining Room</span>
+        <div class="tl-desc">Edmund (MC) opens things up. Here's what you need to know — speeches are woven through dinner courses, and Connor & Jacob, you're up after Nicole. Dances follow certain speeches. The rest you'll feel in the room.</div>
+      </div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">~8:30 pm</div>
+        <div class="tl-title">Outfit Change → Henna Ceremony 🪷</div>
+        <span class="tl-loc">Canoe · Dance Floor</span>
+        <div class="tl-desc">After Liz educates guests on the henna ceremony, everyone changing into caftans or Moroccan garb goes to get changed — Danielle, Nicole, Liz, and others. Groomsmen stand by near the private dining room. Then:</div>
+        <div class="info-box">
+          🎵 DJ plays Moroccan music<br>
+          💪 Groomsmen carry Danielle out on the Doli — stretch first, this is real<br>
+          💑 D&M on the loveseat for Henna<br>
+          🌿 Guests receive henna too<br>
+          ~20-30 mins → straight into dancing
+        </div>
+        <em class="tl-joke">"The Doli is a high honour. It is also a physical test. You were warned."</em>
+      </div>
+      <div class="tl-center"><div class="tl-dot key">🪷</div></div>
+      <div class="tl-content right"></div>
+    </div>
+
+    <div class="tl-block">
+      <div class="tl-content left"></div>
+      <div class="tl-center"><div class="tl-dot key">🪩</div></div>
+      <div class="tl-content right">
+        <div class="tl-time">10:00 pm → Send It</div>
+        <div class="tl-title">Leave Everything on the Floor</div>
+        <span class="tl-loc">Canoe · Full Send</span>
+        <div class="tl-desc">This is it. The whole weekend has been building to this. The dance floor opens, the DJ locks in, and everyone who showed up for Danielle and Marty is in the same room at the same time. Flip flops are out — no more excuses, no sitting down. Late night snack incoming to keep you fuelled. Last call is 12:30am, departure by 1am. You've been here for every moment of this weekend. Now give the final chapter everything it deserves. Dance like you mean it, celebrate like you feel it, and make some memories these two will talk about for the rest of their lives.</div>
+        <em class="tl-joke">"The only thing expected of you now is absolutely everything."</em>
+      </div>
+    </div>
+    <div class="tl-block">
+      <div class="tl-content left">
+        <div class="tl-time">1:00 am → The Real Ones</div>
+        <div class="tl-title">After Party at Carissa's</div>
+        <span class="tl-loc">120 Saint Patrick St, Unit 607 · Toronto</span>
+        <div class="tl-desc">Canoe closes, but the night doesn't have to. Carissa is hosting the after party for anyone still standing. Come decompress, debrief, and keep the night going.</div>
+        <div class="note-box">Bella will be present. She has been briefed. She is ready.</div>
+      </div>
+      <div class="tl-center"><div class="tl-dot">🏠</div></div>
+      <div class="tl-content right"></div>
+    </div>
+  </div>
+</section>
+<section class="day-section" id="sunday">
+  <div class="day-header">
+    <div class="day-badge"><span class="day-badge-emoji">🥟</span><span class="day-badge-text">Sunday · April 5th</span></div>
+    <h2 class="day-title">The <em>Recovery</em></h2>
+    <p class="day-subtitle">Optional. But honestly — come.</p>
+  </div>
+  <div class="sunday-card">
+    <div style="font-size:46px">🥟</div>
+    <div class="sunday-big">Optional Dim Sum</div>
+    <div class="sunday-sub">
+      Join us at <strong style="color:var(--gold)">Dim Sum King</strong> for a low-key, zero-obligation Sunday morning.<br><br>
+      <strong style="color:var(--text)">Sunday, April 5th · 11:30 am</strong><br><br>
+      Show up hungry. No dress code. No agenda. Just dumplings and people you like.
+    </div>
+    <div style="margin-top:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--text-muted)">"The best thing after dancing until 1am is har gow at 11:30am. Trust the process."</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-title">We love you guys. For real.</div>
+  <p class="footer-text">Thank you for being Marty's people — for showing up, suiting up, and making him feel like the luckiest groom alive.<br><br>Now enjoy every second of this. It's going to be one for the books. 🥃</p>
+  <div class="footer-hearts">◆ ◆ ◆</div>
+  <div style="margin-top:18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--text-muted)">— Danielle & Marty</div>
+</footer>
+</body>
+</html>
